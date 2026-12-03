@@ -1,0 +1,33 @@
+# Site blocks for valentinbiard.fr, served by the shared Caddy (~/docker/proxy).
+# Requires the (common) snippet defined in the proxy's Caddyfile.
+
+www.valentinbiard.fr {
+    redir https://valentinbiard.fr{uri} permanent
+}
+
+valentinbiard.fr {
+    import common
+
+    handle /api/contact {
+        reverse_proxy contact-api:8080
+    }
+
+    handle {
+        reverse_proxy vitepress
+    }
+}
+
+cap.valentinbiard.fr {
+    import common
+
+    # Only the widget assets and the site key endpoints are public;
+    # the admin dashboard stays on 127.0.0.1:3000.
+    @widget path /assets/* /7719901134/*
+    handle @widget {
+        reverse_proxy cap:3000
+    }
+
+    handle {
+        respond 404
+    }
+}
