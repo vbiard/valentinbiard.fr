@@ -1,0 +1,25 @@
+:root {
+  --vp-c-brand-1: #d1430a;  /* contraste élevé : liens, sidebar/TOC actifs */
+  --vp-c-brand-2: #ea580c;  /* état hover, contraste intermédiaire */
+  --vp-c-brand-3: #f97316;  /* fond des boutons pleins, gros aplats */
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #f97316 50%, #c2410c 50%);
+  --vp-home-hero-image-filter: blur(44px);
+}
+
+.dark {
+  --vp-c-brand-1: #fb923c;  /* en sombre : plus claires pour rester lisibles */
+  --vp-c-brand-2: #ff8400;
+  --vp-c-brand-3: #ea580c;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --vp-home-hero-image-filter: blur(56px);
+  }
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --vp-home-hero-image-filter: blur(68px);
+  }
+}
