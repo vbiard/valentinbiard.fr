@@ -1,0 +1,94 @@
+name: valentinbiard-fr
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  # Static site (VitePress build served by nginx), reached by Caddy as vitepress:80
+  vitepress:
+    build:
+      context: ./vitepress
+      target: prod
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - proxy
+    logging: *logging
+
+  # Reveals the contact email once a Cap challenge is solved, reached by Caddy as contact-api:8080
+  contact-api:
+    image: node:26.7.0-alpine3.24
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    volumes:
+      - ./contact-api/server.mjs:/app/server.mjs:ro
+    environment:
+      CAP_URL: http://cap:3000
+      SITE_KEY: ${CAP_SITE_KEY}
+      CAP_SECRET: ${CAP_SECRET}
+      CONTACT_EMAIL: ${CONTACT_EMAIL}
+    expose:
+      - "8080"
+    networks:
+      - default
+      - proxy
+    logging: *logging
+
+  # Proof-of-work captcha, reached by Caddy as cap:3000 (widget only)
+  cap:
+    image: tiago2/cap:4.0.23
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000" # admin dashboard, local access only (SSH tunnel)
+    environment:
+      ADMIN_KEY: ${ADMIN_KEY}
+      VALKEY_URL: redis://valkey:6379
+    networks:
+      - default
+      - proxy
+    volumes:
+      - cap_data:/usr/src/app/data
+    depends_on:
+      valkey:
+        condition: service_healthy
+    stop_grace_period: 15s
+    logging: *logging
+
+  valkey:
+    image: valkey/valkey:9.2.1-alpine3.24
+    restart: unless-stopped
+    command: >
+      valkey-server
+      --appendonly yes
+      --appendfsync everysec
+      --save 60 1
+      --maxmemory-policy noeviction
+      --loglevel warning
+    networks:
+      - default
+    volumes:
+      - valkey_data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    logging: *logging
+
+networks:
+  proxy:
+    external: true
+
+volumes:
+  # Names kept from the former cap.js project so existing data is reused
+  cap_data:
+    name: capjs_cap_data
+  valkey_data:
+    name: capjs_valkey_data
