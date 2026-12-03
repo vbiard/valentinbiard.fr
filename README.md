@@ -49,7 +49,7 @@ Puis renseigner les valeurs. `CAP_SITE_KEY` et `CAP_SECRET` se créent dans l'in
 docker compose -f compose.yaml -f compose.dev.yaml up -d --build
 ```
 
-Le dossier `vitepress/site` est monté dans le conteneur : les modifications sont visibles immédiatement.
+Le dossier `vitepress/site` est monté dans le conteneur : les modifications sont visibles immédiatement. Le serveur de dev tourne avec l'utilisateur `DEV_UID:DEV_GID` défini dans `.env`, qui doit être propriétaire de `vitepress/site` (VitePress y écrit son cache).
 
 Pour ajouter ou mettre à jour une dépendance, modifier `vitepress/package.json` et `vitepress/package-lock.json` sans installer Node sur l'hôte :
 

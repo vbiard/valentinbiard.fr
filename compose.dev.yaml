@@ -4,5 +4,7 @@ services:
   vitepress:
     build:
       target: dev
+    # Must own vitepress/site on the host (VitePress writes its cache there)
+    user: "${DEV_UID:-1000}:${DEV_GID:-1000}"
     volumes:
       - ./vitepress/site:/opt/vitepress/site
