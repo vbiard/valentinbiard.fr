@@ -1,0 +1,7 @@
+# Secrets
+.env
+
+# Dependencies and build output
+node_modules/
+vitepress/site/.vitepress/cache/
+vitepress/site/.vitepress/dist/
