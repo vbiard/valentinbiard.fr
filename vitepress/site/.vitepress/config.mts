@@ -6,19 +6,23 @@ const sidebarServices = [
       { 
         text: 'Prestations',
         link: '/prestations',
+        // Each service links to its section, with its demonstration nested below
         items: [
-          { text: '🧹 Reprendre et centraliser vos données', link: '/prestations#🧹-reprendre-et-centraliser-vos-donnees' },
-          { text: '⚙️ Automatiser vos données et vos rapports', link: '/prestations#⚙️-automatiser-vos-donnees-et-vos-rapports' },
-          { text: '🛡️ Sécuriser vos données', link: '/prestations#🛡️-securiser-vos-donnees' }
-        ]
-      },
-      {
-        text: 'Démonstrations',
-        collapsed: true,
-        items: [
-          { text: '🧹 Reprise et centralisation de données', link: '/demonstrations/reprise-de-donnees' },
-          { text: '⚙️ Automatisation des données et génération de rapports / dashboards', link: '/demonstrations/automatisation-de-donnees' },
-          { text: '🛡️ Sécurisation des données', link: '/demonstrations/securisation-de-donnees' }
+          {
+            text: '🧹 Reprendre et centraliser vos données',
+            link: '/prestations#🧹-reprendre-et-centraliser-vos-donnees',
+            items: [{ text: 'Démonstration', link: '/demonstrations/reprise-de-donnees' }]
+          },
+          {
+            text: '⚙️ Automatiser vos données et vos rapports',
+            link: '/prestations#⚙️-automatiser-vos-donnees-et-vos-rapports',
+            items: [{ text: 'Démonstration', link: '/demonstrations/automatisation-de-donnees' }]
+          },
+          {
+            text: '🛡️ Sécuriser vos données',
+            link: '/prestations#🛡️-securiser-vos-donnees',
+            items: [{ text: 'Démonstration', link: '/demonstrations/securisation-de-donnees' }]
+          }
         ]
       }
     ],
