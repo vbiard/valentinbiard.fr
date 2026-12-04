@@ -34,7 +34,7 @@ Site vitrine de [valentinbiard.fr](https://valentinbiard.fr) : reverse proxy Cad
 
 Tous les services partagent le réseau du projet ; Caddy les joint par leur nom (`vitepress`, `contact-api:8080`, `cap:3000`).
 
-Les volumes gardent les noms des anciens projets afin de conserver les données existantes : `proxy_caddy_data` et `proxy_caddy_config` (certificats TLS), `capjs_cap_data` et `capjs_valkey_data` (clés et données Cap). Docker Compose affiche un avertissement à leur sujet au démarrage ; il est sans conséquence.
+Données persistantes (volumes du projet) : `caddy_data` et `caddy_config` (certificats TLS), `cap_data` et `valkey_data` (clés et données Cap).
 
 Les logs d'accès de Caddy sont écrits dans `caddy/logs/access.log` (rotation à 20 Mo, 10 fichiers, 30 jours).
 

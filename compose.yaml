@@ -90,13 +90,7 @@ services:
     logging: *logging
 
 volumes:
-  # Names kept from the former proxy project so TLS certificates are reused
   caddy_data:
-    name: proxy_caddy_data
   caddy_config:
-    name: proxy_caddy_config
-  # Names kept from the former cap.js project so existing data is reused
   cap_data:
-    name: capjs_cap_data
   valkey_data:
-    name: capjs_valkey_data
