@@ -71,21 +71,6 @@ export default defineConfig({
     sidebar: {
       '/prestations': sidebarServices,
       '/demonstrations/': sidebarServices,
-      '/apps/':
-      {
-        text: 'Applications',
-        items: [
-          { text: "Vue d'ensemble", link: '/apps/' },
-          { text: '🔐 Authentification et SSO', link: '/apps/sso' },
-          { text: "🧭 Portails d'applications", link: '/apps/portails' },
-          { text: '📁 Documents et fichiers', link: '/apps/documents' },
-          { text: '🗂️ Gestion de projets', link: '/apps/gestion-de-projets' },
-          { text: '🗄️ Bases de données', link: '/apps/bases-de-donnees' },
-          { text: '💾 Sauvegarde et restauration', link: '/apps/sauvegarde' },
-          { text: '📈 Supervision et alerting', link: '/apps/supervision' },
-          { text: '🌐 Réseau et accès distant', link: '/apps/reseau' },
-        ],
-      },
     },
 
     socialLinks: [
