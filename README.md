@@ -51,6 +51,7 @@ Domaines servis par Caddy :
 - `valentinbiard.fr` : `/api/contact` vers `contact-api`, tout le reste vers `vitepress` ;
 - `www.valentinbiard.fr` : redirection permanente vers `valentinbiard.fr` ;
 - `cap.valentinbiard.fr` : seuls les fichiers du widget (`/assets/*`) et les routes de la clé de site sont transmis à `cap`. Les autres chemins renvoient 404.
+- `appsmith.valentinbiard.fr` : application de démonstration Appsmith du dépôt [demo-reprise-donnees](https://github.com/vbiard/demo-reprise-donnees), déployée séparément dans `~/docker/demo-reprise-donnees`. Son conteneur `appsmith` rejoint le réseau de ce projet, et Caddy lui transmet toutes les requêtes. L'en-tête `X-Robots-Tag: noindex` évite l'indexation.
 
 Volumes : `caddy_data` et `caddy_config` (certificats et état de Caddy), `cap_data` et `valkey_data` (clés et données de Cap).
 
@@ -66,7 +67,7 @@ L'adresse de contact n'apparaît donc ni dans le dépôt ni dans le HTML génér
 ## Prérequis
 
 - Docker avec le plugin Compose.
-- Des enregistrements DNS de `valentinbiard.fr`, `www.valentinbiard.fr` et `cap.valentinbiard.fr` qui pointent vers le serveur.
+- Des enregistrements DNS de `valentinbiard.fr`, `www.valentinbiard.fr`, `cap.valentinbiard.fr` et `appsmith.valentinbiard.fr` qui pointent vers le serveur.
 - Les ports 80 et 443 (TCP, et UDP pour HTTP/3) ouverts. Caddy obtient les certificats automatiquement.
 
 ## Configuration
