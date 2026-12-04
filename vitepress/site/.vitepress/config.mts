@@ -32,7 +32,9 @@ export default defineConfig({
   description: "Freelance ingénieur data : reprise, centralisation, automatisation et sécurisation de données",
   cleanUrls: true,
   sitemap: {
-    hostname: 'https://valentinbiard.fr'
+    hostname: 'https://valentinbiard.fr',
+    // Pages kept out of search engines (still reachable from the footer)
+    transformItems: (items) => items.filter((item) => !item.url.startsWith('mentions-legales'))
   },
   vite: {
     server: {

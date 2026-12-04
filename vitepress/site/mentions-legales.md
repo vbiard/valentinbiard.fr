@@ -4,6 +4,10 @@ sidebar: false
 aside: false
 prev: false
 next: false
+head:
+  - - meta
+    - name: robots
+      content: noindex
 ---
 
 # Mentions légales
