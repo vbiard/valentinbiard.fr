@@ -18,7 +18,7 @@ services:
       - "443:443/tcp"
       - "443:443/udp"
     volumes:
-      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy:/etc/caddy:ro # whole directory, so Caddyfile edits are always seen
       - ./caddy/logs:/data/logs
       - caddy_data:/data
       - caddy_config:/config
