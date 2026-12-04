@@ -7,6 +7,23 @@ x-logging: &logging
     max-file: "3"
 
 services:
+  # Reverse proxy and TLS termination for all public hostnames
+  caddy:
+    image: caddy:2.11.9
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/logs:/data/logs
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *logging
+
   # Static site (VitePress build served by nginx), reached by Caddy as vitepress:80
   vitepress:
     build:
@@ -15,8 +32,6 @@ services:
     restart: unless-stopped
     expose:
       - "80"
-    networks:
-      - proxy
     logging: *logging
 
   # Reveals the contact email once a Cap challenge is solved, reached by Caddy as contact-api:8080
@@ -36,9 +51,6 @@ services:
       CONTACT_EMAIL: ${CONTACT_EMAIL}
     expose:
       - "8080"
-    networks:
-      - default
-      - proxy
     logging: *logging
 
   # Proof-of-work captcha, reached by Caddy as cap:3000 (widget only)
@@ -50,9 +62,6 @@ services:
     environment:
       ADMIN_KEY: ${ADMIN_KEY}
       VALKEY_URL: redis://valkey:6379
-    networks:
-      - default
-      - proxy
     volumes:
       - cap_data:/usr/src/app/data
     depends_on:
@@ -71,8 +80,6 @@ services:
       --save 60 1
       --maxmemory-policy noeviction
       --loglevel warning
-    networks:
-      - default
     volumes:
       - valkey_data:/data
     healthcheck:
@@ -82,11 +89,12 @@ services:
       retries: 5
     logging: *logging
 
-networks:
-  proxy:
-    external: true
-
 volumes:
+  # Names kept from the former proxy project so TLS certificates are reused
+  caddy_data:
+    name: proxy_caddy_data
+  caddy_config:
+    name: proxy_caddy_config
   # Names kept from the former cap.js project so existing data is reused
   cap_data:
     name: capjs_cap_data

@@ -1,6 +1,6 @@
 # valentinbiard.fr
 
-Site vitrine de [valentinbiard.fr](https://valentinbiard.fr) : site statique VitePress, API de contact et captcha [Cap](https://capjs.js.org).
+Site vitrine de [valentinbiard.fr](https://valentinbiard.fr) : reverse proxy Caddy, site statique VitePress, API de contact et captcha [Cap](https://capjs.js.org).
 
 ## Structure
 
@@ -18,21 +18,25 @@ Site vitrine de [valentinbiard.fr](https://valentinbiard.fr) : site statique Vit
 ├── contact-api/
 │   └── server.mjs        # révèle l'adresse mail après vérification du token Cap
 └── caddy/
-    └── valentinbiard.fr.caddy  # blocs de site pour le Caddy partagé (~/docker/proxy)
+    ├── Caddyfile         # reverse proxy et TLS de tous les domaines
+    └── logs/             # logs d'accès JSON (non versionnés)
 ```
 
 ## Services
 
-| Service       | Rôle                                                 | Réseaux            |
-|---------------|------------------------------------------------------|--------------------|
-| `vitepress`   | site statique servi par nginx                        | `proxy`            |
-| `contact-api` | `POST /api/contact` : vérifie le token Cap, renvoie l'adresse mail | `default`, `proxy` |
-| `cap`         | captcha à preuve de travail (widget public, admin en local sur `127.0.0.1:3000`) | `default`, `proxy` |
-| `valkey`      | stockage de Cap                                      | `default`          |
+| Service       | Rôle                                                                              |
+|---------------|-----------------------------------------------------------------------------------|
+| `caddy`       | reverse proxy, certificats TLS, seul service exposé (ports 80 et 443)             |
+| `vitepress`   | site statique servi par nginx                                                     |
+| `contact-api` | `POST /api/contact` : vérifie le token Cap, renvoie l'adresse mail                |
+| `cap`         | captcha à preuve de travail (widget public, admin en local sur `127.0.0.1:3000`)  |
+| `valkey`      | stockage de Cap                                                                   |
 
-Le réseau externe `proxy` est partagé avec le Caddy de `~/docker/proxy`, qui joint les services par leur nom (`vitepress`, `contact-api:8080`, `cap:3000`).
+Tous les services partagent le réseau du projet ; Caddy les joint par leur nom (`vitepress`, `contact-api:8080`, `cap:3000`).
 
-Les volumes de Cap gardent les noms de l'ancien projet `cap.js` (`capjs_cap_data`, `capjs_valkey_data`) afin de conserver les clés et les données existantes.
+Les volumes gardent les noms des anciens projets afin de conserver les données existantes : `proxy_caddy_data` et `proxy_caddy_config` (certificats TLS), `capjs_cap_data` et `capjs_valkey_data` (clés et données Cap). Docker Compose affiche un avertissement à leur sujet au démarrage ; il est sans conséquence.
+
+Les logs d'accès de Caddy sont écrits dans `caddy/logs/access.log` (rotation à 20 Mo, 10 fichiers, 30 jours).
 
 ## Configuration
 

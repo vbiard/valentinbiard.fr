@@ -5,3 +5,6 @@
 node_modules/
 vitepress/site/.vitepress/cache/
 vitepress/site/.vitepress/dist/
+
+# Caddy access logs
+caddy/logs/

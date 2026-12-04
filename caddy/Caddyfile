@@ -1,5 +1,14 @@
-# Site blocks for valentinbiard.fr, served by the shared Caddy (~/docker/proxy).
-# Requires the (common) snippet defined in the proxy's Caddyfile.
+(common) {
+    encode zstd gzip
+    log {
+        output file /data/logs/access.log {
+            roll_size 20mb
+            roll_keep 10
+            roll_keep_for 720h
+        }
+        format json
+    }
+}
 
 www.valentinbiard.fr {
     redir https://valentinbiard.fr{uri} permanent
