@@ -64,4 +64,4 @@ Les règles de contrôle sont appliquées par la base. Une saisie dont le prix n
 
 Appsmith est open source, sans licence par utilisateur. Les écrans et les requêtes se modifient dans son éditeur visuel, sans développement. L'application est versionnée dans le dépôt et s'installe sur un serveur avec Docker.
 
-[Accéder à l'application de démonstration](https://github.com/vbiard/demo-reprise-donnees) - les données sont réinitialisées chaque nuit.
+[Accéder à l'application de démonstration](https://appsmith.valentinbiard.fr/app/ventes-du-cafe/tableau-de-bord-6b12f17b309e562a806f58a7) - les données sont réinitialisées chaque nuit.
