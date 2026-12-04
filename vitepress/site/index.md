@@ -10,8 +10,8 @@ hero:
   text: "Ingénieur data"
   actions:
     - theme: brand
-      text: Voir les démonstrations
-      link: /demonstrations
+      text: Voir les prestations
+      link: /prestations
     - theme: alt
       text: GitHub
       link: https://github.com/vbiard
