@@ -74,3 +74,9 @@ L'image de production construit le site à partir du lockfile (`npm ci`), puis n
 ## Avant l'indexation
 
 Retirer la balise `<meta name="robots" content="noindex, nofollow">` dans `vitepress/site/.vitepress/config.mts`.
+
+## Licence
+
+Le code (fichiers Docker et Compose, configuration Caddy et nginx, `contact-api`, configuration et thème VitePress dans `vitepress/site/.vitepress/`) est publié sous licence [MIT](LICENSE).
+
+Le contenu du site (pages Markdown de `vitepress/site/` et images de `vitepress/site/public/`) reste sous tous droits réservés.
