@@ -1,5 +1,15 @@
 # valentinbiard.fr
 
+[![VitePress](https://img.shields.io/badge/VitePress-646CFF?logo=vitepress&logoColor=white)](https://vitepress.dev)
+[![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![nginx](https://img.shields.io/badge/nginx-009639?logo=nginx&logoColor=white)](https://nginx.org)
+[![Caddy](https://img.shields.io/badge/Caddy-1F88C0?logo=caddy&logoColor=white)](https://caddyserver.com)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
+[![Valkey](https://img.shields.io/badge/Valkey-6983FF)](https://valkey.io)
+[![Cap](https://img.shields.io/badge/Cap-555555)](https://capjs.js.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+
 Code source et configuration de déploiement du site [valentinbiard.fr](https://valentinbiard.fr).
 
 Le site est un site statique généré avec [VitePress] et servi par nginx. Il est déployé avec Docker Compose derrière le reverse proxy [Caddy]. La page de contact n'affiche l'adresse e-mail qu'après un captcha à preuve de travail fourni par [Cap], auto-hébergé.
