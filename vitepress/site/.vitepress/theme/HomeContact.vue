@@ -5,17 +5,27 @@ import { VPButton } from 'vitepress/theme'
 <template>
   <section class="home-contact">
     <div class="home-contact__container">
-      <h2>Un projet en tête&nbsp;?</h2>
-      <p>
-        Données à reprendre ou à centraliser, besoin d'un dashboard automatisé, de sauvegardes ou d'un modèle de langage installé sur vos serveurs : 
-        décrivez-moi votre contexte, je vous propose une solution adaptée.
-      </p>
-      <VPButton
-        theme="brand"
-        size="medium"
-        text="Me contacter"
-        href="/contact"
-      />
+      <div class="home-contact__card">
+        <h2>✉️&nbsp;&nbsp;&nbsp;Un projet en tête&nbsp;?</h2>
+        <p>
+          Des données à reprendre, à automatiser ou à sauvegarder, un projet d'IA locale :
+          décrivez-moi votre contexte, je vous propose une solution adaptée.
+        </p>
+        <div class="home-contact__actions">
+          <VPButton
+            theme="brand"
+            size="medium"
+            text="Me contacter"
+            href="/contact"
+          />
+          <VPButton
+            theme="alt"
+            size="medium"
+            text="Voir les prestations"
+            href="/prestations"
+          />
+        </div>
+      </div>
     </div>
   </section>
 </template>
@@ -23,28 +33,43 @@ import { VPButton } from 'vitepress/theme'
 <style scoped>
 .home-contact {
   padding: 0 24px;
-  margin-top: 48px;
+  margin-top: 96px;
 }
 .home-contact__container {
   max-width: 1152px;
   margin: 0 auto;
-  padding-top: 48px;
-  border-top: 1px solid var(--vp-c-divider);
+}
+/* Encadré légèrement teinté de la couleur du site */
+.home-contact__card {
+  padding: 48px 24px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-3) 25%, transparent);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--vp-c-brand-3) 14%, var(--vp-c-bg-soft)),
+    var(--vp-c-bg-soft)
+  );
   text-align: center;
 }
-.home-contact__container h2 {
+.home-contact__card h2 {
   margin: 0 0 12px;
   font-size: 28px;
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-.home-contact__container p {
+.home-contact__card p {
   margin: 0 auto 24px;
   max-width: 620px;
   color: var(--vp-c-text-2);
   font-size: 16px;
   line-height: 1.7;
+}
+.home-contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 @media (min-width: 640px) {
   .home-contact {
@@ -60,9 +85,13 @@ import { VPButton } from 'vitepress/theme'
 }
 @media (max-width: 768px) {
   .home-contact {
+    margin-top: 64px;
     padding-bottom: 48px;
   }
-  .home-contact__container h2 {
+  .home-contact__card {
+    padding: 32px 20px;
+  }
+  .home-contact__card h2 {
     font-size: 24px;
   }
 }
