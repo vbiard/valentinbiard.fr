@@ -4,7 +4,7 @@ next: false
 prev: false
 ---
 
-# 🧹 Reprendre et centraliser vos données
+# 📊 Reprendre et exploiter vos données
 
 Cette démonstration porte sur un fichier de 10 000 ventes d'un café, issu
 d'un jeu de données public. Elle se déroule en deux parties : la reprise des

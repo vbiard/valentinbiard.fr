@@ -23,3 +23,135 @@
     --vp-home-hero-image-filter: blur(68px);
   }
 }
+/* Cartes de sous-prestations (page Prestations), dans le style des cartes de l'accueil */
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.service-card {
+  padding: 20px 24px;
+  border: 1px solid var(--vp-c-bg-soft);
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .service-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+/* Le titre de chaque carte, puis une liste courte */
+.vp-doc .service-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .service-card li + li {
+  margin-top: 6px;
+}
+
+.vp-doc .service-card p.service-card__title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+
+/* Déroulement d'une mission : frise verticale numérotée */
+.vp-doc ol.mission-steps {
+  list-style: none;
+  margin: 24px 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.vp-doc .mission-steps li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 24px 56px;
+  counter-increment: step;
+}
+
+/* Numéro de l'étape */
+.vp-doc .mission-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--vp-c-brand-1);
+  border-radius: 50%;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+/* Trait qui relie les étapes */
+.vp-doc .mission-steps li::after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  bottom: 4px;
+  left: 17px;
+  width: 2px;
+  background-color: var(--vp-c-divider);
+}
+
+.vp-doc .mission-steps li:last-child {
+  padding-bottom: 0;
+}
+
+.vp-doc .mission-steps li:last-child::after {
+  display: none;
+}
+
+.vp-doc .mission-steps p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .mission-steps p.mission-steps__title {
+  font-size: 16px;
+  line-height: 36px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+/* Sommaire de la page Prestations : deux cartes cliquables */
+.service-cards--links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vp-doc .service-cards--links a.service-card {
+  display: block;
+  text-decoration: none;
+  transition: border-color 0.25s;
+}
+
+.vp-doc .service-cards--links a.service-card:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+/* Sur mobile : une carte par ligne */
+@media (max-width: 768px) {
+  .service-cards,
+  .service-cards--links {
+    grid-template-columns: 1fr;
+  }
+}

@@ -7,7 +7,7 @@ import { VPButton } from 'vitepress/theme'
     <div class="home-contact__container">
       <h2>Un projet en tête&nbsp;?</h2>
       <p>
-        Données à reprendre ou à centraliser, besoin d'un dashboard automatisé ou encore de sécuriser vos données : 
+        Données à reprendre ou à centraliser, besoin d'un dashboard automatisé, de sauvegardes ou d'un modèle de langage installé sur vos serveurs : 
         décrivez-moi votre contexte, je vous propose une solution adaptée.
       </p>
       <VPButton

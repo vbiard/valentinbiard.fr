@@ -9,19 +9,14 @@ const sidebarServices = [
         // Each service links to its section, with its demonstration nested below
         items: [
           {
-            text: '🧹 Reprendre et centraliser vos données',
-            link: '/prestations#🧹-reprendre-et-centraliser-vos-donnees',
-            items: [{ text: 'Démonstration', link: '/demonstrations/reprise-de-donnees' }]
+            text: '📊 Données',
+            link: '/prestations#📊-donnees',
+            items: [{ text: 'Démonstration', link: '/demonstrations/donnees' }]
           },
           {
-            text: '⚙️ Automatiser vos données et vos rapports',
-            link: '/prestations#⚙️-automatiser-vos-donnees-et-vos-rapports',
-            items: [{ text: 'Démonstration', link: '/demonstrations/automatisation-de-donnees' }]
-          },
-          {
-            text: '🛡️ Sécuriser vos données',
-            link: '/prestations#🛡️-securiser-vos-donnees',
-            items: [{ text: 'Démonstration', link: '/demonstrations/securisation-de-donnees' }]
+            text: '🤖 IA locale',
+            link: '/prestations#🤖-ia-locale',
+            items: [{ text: 'Démonstration', link: '/demonstrations/ia-locale' }]
           }
         ]
       }
@@ -33,7 +28,7 @@ const sidebarServices = [
 export default defineConfig({
   lang: 'fr-FR',
   title: "Valentin Biard - Ingénieur data",
-  description: "Freelance ingénieur data : reprise, centralisation, automatisation et sécurisation de données",
+  description: "Freelance ingénieur data : reprise, centralisation, automatisation et sauvegarde de données, IA locale avec des modèles de langage installés sur vos serveurs",
   cleanUrls: true,
   sitemap: {
     hostname: 'https://valentinbiard.fr',

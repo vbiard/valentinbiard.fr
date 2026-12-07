@@ -1,6 +1,6 @@
 ---
 title: Me contacter
-description: "Contactez Valentin Biard, freelance ingénieur data & systèmes : intranets, gestion et centralisation de données. Réponse sous 48 heures ouvrées."
+description: "Contactez Valentin Biard, freelance ingénieur data : reprise, centralisation et automatisation de données, IA locale avec des modèles de langage installés sur vos serveurs. Réponse sous 48 heures ouvrées."
 sidebar: false
 aside: false
 prev: false
@@ -70,7 +70,7 @@ async function copy() {
 
 # Me contacter
 
-Des données à reprendre, centraliser, visualiser, sauvegader, une question sur mes services ?
+Des données à reprendre, centraliser, visualiser ou sauvegarder, un projet d'IA locale, une question sur mes services ?
 
 
 <div style="text-align: center">
@@ -121,5 +121,5 @@ Des données à reprendre, centraliser, visualiser, sauvegader, une question sur
 
 Afin que la prise de contact soit fluide, précisez dans votre message :
 * Votre contexte (secteur, taille d'équipe),
-* Votre besoin (reprise de données, visualisation, sauvegardes, …),
+* Votre besoin (reprise de données, visualisation, sauvegardes, recherche dans des documents, …),
 * Et vos contraintes (délais, outils existants).

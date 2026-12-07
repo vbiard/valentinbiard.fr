@@ -23,19 +23,14 @@ hero:
       link: /contact
 
 features:
-  - title: "Reprise et centralisation de données"
-    icon: 🧹
-    details: "Reprise, nettoyage et centralisation de données issues d'Excel ou d'autres sources et déploiement d'applications métier adaptées."
-    link: "/prestations#🧹-reprendre-et-centraliser-vos-donnees"
+  - title: "Données"
+    icon: 📊
+    details: "Reprise, nettoyage et centralisation de vos données, automatisation des échanges entre logiciels et de vos rapports, sauvegarde de vos bases de données."
+    link: "/prestations#📊-donnees"
     linkText: "Plus de détails"
-  - title: "Automatisation des données"
-    icon: ⚙️
-    details: "Automatisation des échanges entre vos applications et réalisation de rapports ou de dashboards automatisés."
-    link: "/prestations#⚙️-automatiser-vos-donnees-et-vos-rapports"
-    linkText: "Plus de détails"
-  - title: "Sécurisation des données"
-    icon: 🛡️
-    details: "Sauvegardes automatiques et versionnées de vos données et restauration des données après sauvegarde si nécessaire."
-    link: "/prestations#🛡️-securiser-vos-donnees"
+  - title: "IA locale"
+    icon: 🤖
+    details: "Installation d'un modèle de langage sur vos serveurs, puis mise en place d'usages adaptés : recherche dans vos documents et automatisation de tâches. Vos données restent en local."
+    link: "/prestations#🤖-ia-locale"
     linkText: "Plus de détails"
 ---
