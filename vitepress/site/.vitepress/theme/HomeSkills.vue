@@ -8,14 +8,16 @@ const skills = [
     ],
   },
   {
-    title: 'Stack technique',
+    title: 'IA locale',
     rows: [
-      ['Docker', 'Git'],
+      ['RAG', 'Agents', 'Extraction de données'],
+      ['LLM open source', 'vLLM', 'Machine Learning'],
     ],
   },
   {
-    title: 'Bases de données',
+    title: 'Stack technique',
     rows: [
+      ['Python', 'Linux', 'Docker', 'Git'],
       ['SQL', 'PostgreSQL', 'MySQL', 'MariaDB'],
       ['NoSQL', 'MongoDB', 'Elasticsearch', 'Redis'],
     ],
@@ -155,4 +157,4 @@ const skills = [
     height: 1px;
   }
 }
-</style>
+</style>
