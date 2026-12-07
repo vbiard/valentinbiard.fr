@@ -107,7 +107,7 @@ Les modèles open source installés en local sont moins performants que les plus
 <ol class="mission-steps">
   <li>
     <p class="mission-steps__title">Prise de contact</p>
-    <p>Vous décrivez votre contexte et votre besoin depuis la <a href="/contact">page de contact</a>.</p>
+    <p>Vous me décrivez votre contexte et votre besoin par mail, à l'adresse indiquée sur la <a href="/contact">page de contact</a>.</p>
   </li>
   <li>
     <p class="mission-steps__title">Réunion initiale</p>
