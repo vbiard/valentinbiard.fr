@@ -102,12 +102,12 @@ En préparation
 Les modèles open source installés en local sont moins performants que les plus grands modèles commerciaux. La comparaison sur vos propres documents est la première étape de la mission : elle permet de vérifier que la qualité des réponses convient à l'usage prévu.
 :::
 
-## Déroulement d'une mission
+## 🗓️ Déroulement d'une mission
 
 <ol class="mission-steps">
   <li>
     <p class="mission-steps__title">Prise de contact</p>
-    <p>Vous décrivez votre contexte et votre besoin.</p>
+    <p>Vous décrivez votre contexte et votre besoin depuis la <a href="/contact">page de contact</a>.</p>
   </li>
   <li>
     <p class="mission-steps__title">Réunion initiale</p>

@@ -17,6 +17,10 @@ const sidebarServices = [
             text: '🤖 IA locale',
             link: '/prestations#🤖-ia-locale',
             items: [{ text: 'Démonstration', link: '/demonstrations/ia-locale' }]
+          },
+          {
+            text: '🗓️ Déroulement d\'une mission',
+            link: '/prestations#🗓️-deroulement-d-une-mission'
           }
         ]
       }
