@@ -72,8 +72,7 @@ async function copy() {
 
 Des données à reprendre, centraliser, visualiser ou sauvegarder, un projet d'IA locale, une question sur mes services ?
 
-
-<div style="text-align: center">
+<div class="contact-card">
   <VPButton
     v-if="email"
     theme="brand" size="big" text="Me contacter par mail"
@@ -85,41 +84,53 @@ Des données à reprendre, centraliser, visualiser ou sauvegarder, un projet d'I
     :text="busy ? 'Vérification…' : 'Me contacter par mail'"
     @click="contact"
   />
-  <p v-if="failed">La vérification a échoué. Réessayez.</p>
-</div>
-<br /><br />
+  <p v-if="failed" class="contact-card__error">La vérification a échoué. Réessayez.</p>
 
-<p>
-  Vous pouvez aussi écrire directement à
-  <span v-if="email" style="position: relative; display: inline-block">
+  <div class="contact-card__divider">ou</div>
+
+  <p class="contact-card__alt">
+    Vous pouvez aussi écrire directement à
+    <span v-if="email" style="position: relative; display: inline-block">
+      <strong
+        role="button"
+        tabindex="0"
+        title="Cliquer pour copier l'adresse"
+        style="cursor: pointer"
+        @click="copy"
+        @keydown.enter="copy"
+      >{{ email }}</strong>
+      <span
+        v-if="copied"
+        role="status"
+        style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, -6px); white-space: nowrap; padding: 2px 8px; border-radius: 6px; font-size: 12px; line-height: 20px; background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); color: var(--vp-c-text-1)"
+      >Adresse copiée</span>
+    </span>
     <strong
+      v-else
+      data-nosnippet
       role="button"
       tabindex="0"
-      title="Cliquer pour copier l'adresse"
-      style="cursor: pointer"
-      @click="copy"
-      @keydown.enter="copy"
-    >{{ email }}</strong>
-    <span
-      v-if="copied"
-      role="status"
-      style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, -6px); white-space: nowrap; padding: 2px 8px; border-radius: 6px; font-size: 12px; line-height: 20px; background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); color: var(--vp-c-text-1)"
-    >Adresse copiée</span>
-  </span>
-  <strong
-    v-else
-    data-nosnippet
-    role="button"
-    tabindex="0"
-    title="Cliquer pour afficher l'adresse mail"
-    style="filter: blur(5px); cursor: pointer; user-select: none"
-    @click="reveal"
-    @keydown.enter="reveal"
-  >•••••••@•••••••••••••.••</strong>, ou passez par <a href="https://fr.linkedin.com/in/valentin-biard">Linkedin</a>.
-</p>
-<br />
+      title="Cliquer pour afficher l'adresse mail"
+      style="filter: blur(5px); cursor: pointer; user-select: none"
+      @click="reveal"
+      @keydown.enter="reveal"
+    >•••••••@•••••••••••••.••</strong>, ou passer par <a href="https://fr.linkedin.com/in/valentin-biard">LinkedIn</a>.
+  </p>
+</div>
 
 Afin que la prise de contact soit fluide, précisez dans votre message :
-* Votre contexte (secteur, taille d'équipe),
-* Votre besoin (reprise de données, visualisation, sauvegardes, recherche dans des documents, …),
-* Et vos contraintes (délais, outils existants).
+
+<div class="service-cards">
+  <div class="service-card">
+    <p class="service-card__title">🏢 Votre contexte</p>
+    <p>Secteur, taille d'équipe.</p>
+  </div>
+  <div class="service-card">
+    <p class="service-card__title">🎯 Votre besoin</p>
+    <p>Reprise de données, visualisation, sauvegardes, recherche dans des documents, …</p>
+  </div>
+  <div class="service-card">
+    <p class="service-card__title">⏱️ Vos contraintes</p>
+    <p>Délais, outils existants.</p>
+  </div>
+</div>
