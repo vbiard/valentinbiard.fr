@@ -1,8 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#d1430aff"/>
-  <path d="M18 19 32 47 46 19" stroke="#fff7ed" stroke-width="6"
-        fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="18" cy="19" r="6" fill="#fff7ed"/>
-  <circle cx="32" cy="45" r="6.5" fill="#fff7ed"/>
-  <circle cx="46" cy="19" r="6" fill="#fff7ed"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Valentin Biard">
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="16" cy="18" r="7.5" fill="#000"/>
+      <circle cx="48" cy="18" r="7.5" fill="#000"/>
+      <circle cx="32" cy="47" r="9"   fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#d1430a"/>
+  <path d="M16 18 32 47 48 18" fill="none" stroke="#fff7ed" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round" mask="url(#gap)"/>
+  <g fill="#fff7ed">
+    <circle cx="16" cy="18" r="5.5"/>
+    <circle cx="48" cy="18" r="5.5"/>
+    <circle cx="32" cy="47" r="7"/>
+  </g>
 </svg>
