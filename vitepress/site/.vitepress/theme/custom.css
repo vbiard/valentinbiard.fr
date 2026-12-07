@@ -218,10 +218,53 @@
   color: var(--vp-c-text-2);
 }
 
+/* Pages de démonstration : boutons d'accès, chiffres clés */
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.vp-doc p.demo-note {
+  margin-top: -12px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+
+.stat-card {
+  padding: 20px 24px;
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .stat-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .stat-card p.stat-card__value {
+  margin-bottom: 4px;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
 /* Sur mobile : une carte par ligne */
 @media (max-width: 768px) {
   .service-cards,
-  .service-cards--links {
+  .service-cards--links,
+  .stat-cards {
     grid-template-columns: 1fr;
   }
 }
