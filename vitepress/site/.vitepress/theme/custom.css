@@ -66,7 +66,7 @@
 }
 
 
-/* Déroulement d'une mission : frise verticale numérotée */
+/* Frise verticale (déroulement d'une mission, parcours) */
 .vp-doc ol.mission-steps {
   list-style: none;
   margin: 24px 0;
@@ -74,7 +74,7 @@
   counter-reset: step;
 }
 
-.vp-doc .mission-steps li {
+.vp-doc .mission-steps > li {
   position: relative;
   margin: 0;
   padding: 0 0 24px 56px;
@@ -82,7 +82,7 @@
 }
 
 /* Numéro de l'étape */
-.vp-doc .mission-steps li::before {
+.vp-doc .mission-steps > li::before {
   content: counter(step);
   position: absolute;
   top: 0;
@@ -100,8 +100,14 @@
   box-sizing: border-box;
 }
 
+/* Variante : une icône à la place du numéro (attribut data-icon) */
+.vp-doc .mission-steps--icons > li::before {
+  content: attr(data-icon);
+  font-size: 16px;
+}
+
 /* Trait qui relie les étapes */
-.vp-doc .mission-steps li::after {
+.vp-doc .mission-steps > li::after {
   content: '';
   position: absolute;
   top: 40px;
@@ -111,26 +117,46 @@
   background-color: var(--vp-c-divider);
 }
 
-.vp-doc .mission-steps li:last-child {
+.vp-doc .mission-steps > li:last-child {
   padding-bottom: 0;
 }
 
-.vp-doc .mission-steps li:last-child::after {
+.vp-doc .mission-steps > li:last-child::after {
   display: none;
 }
 
-.vp-doc .mission-steps p {
+.vp-doc .mission-steps > li > p {
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
   color: var(--vp-c-text-2);
 }
 
-.vp-doc .mission-steps p.mission-steps__title {
+.vp-doc .mission-steps > li > p + p {
+  margin-top: 8px;
+}
+
+.vp-doc .mission-steps > li > p.mission-steps__title {
+  /* Centré face au cercle, même sur deux lignes */
+  display: flex;
+  align-items: center;
+  min-height: 36px;
   font-size: 16px;
-  line-height: 36px;
+  line-height: 1.4;
   font-weight: 600;
   color: var(--vp-c-text-1);
+}
+
+.vp-doc .mission-steps__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Encadrés et cartes à l'intérieur d'une étape */
+.vp-doc .mission-steps > li > .custom-block,
+.vp-doc .mission-steps > li > .service-cards {
+  margin: 16px 0 0;
 }
 
 /* Sommaire de la page Prestations : deux cartes cliquables */

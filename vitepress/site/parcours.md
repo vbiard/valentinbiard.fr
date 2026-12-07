@@ -4,23 +4,63 @@ aside: false
 
 # Mon parcours
 
-Après un master en ingénierie nucléaire et un diplôme d'ingénieur en data science avec une spécialisation en Machine Learning, j'ai rejoint le CEA, au sein d'une équipe de développement chargée de la modernisation de procédés industriels. J'y ai passé mes trois premières années. La particularité de cet environnement : les machines de développement n'avaient aucun accès à Internet.
-
-## Conception d'un jeu de données
-
-Ma première mission a été de constituer un jeu de données destiné à l'entraînement d'un modèle d'IA de reconnaissance d'actions. Concrètement : définir une méthode de récupération des données à partir de situations réelles, tester et comparer plusieurs méthodes selon la qualité des données produites, puis traiter et standardiser ces données pour qu'elles soient exploitables par le modèle.
-
-Cette mission m'a permis de prendre en main les outils fondamentaux du métier d'ingénieur data : Python, Docker, Git et SQL.
-
-Après cette mission, l'équipe projet s'est agrandie. Mais nos postes, toujours isolés d'Internet, ne permettaient pas de travailler ensemble : ni dépôt de code partagé, ni documents centralisés, ni outil de suivi de projet. Il fallait donc construire notre propre réseau de développement interne.
-
-## Conception et déploiement d'un réseau de développement interne
-
-La gestion des données était au cœur du projet : c'est donc à moi qu'ont été confiées la conception et le déploiement de ce réseau. Pour des raisons de confidentialité, il devait, lui aussi, rester isolé d'Internet. Cette isolation a été exigeante, mais formatrice : elle m'a permis d'acquérir de solides compétences en administration systèmes et réseaux — le socle de toute infrastructure qui porte la donnée :
-
-- Conception d'une architecture réseau complète : espace de stockage partagé (NAS), serveur de calcul dédié à l'entraînement de modèles, switches ;
-- Installation et configuration des postes de travail, sous Windows et Linux ;
-- Mise en place de dépôts locaux pour les distributions Linux et les paquets Python, pour installer et mettre à jour les logiciels sans Internet ;
-- Déploiement et administration au quotidien de services centraux comme GitLab ou Nextcloud ;
-- Déploiement d'un modèle de langage (LLM) en local sur le serveur de calcul, via vLLM : un assistant IA accessible à l'équipe, sans qu'aucune donnée ne quitte le réseau interne ;
-- Mise en place des outils pour exploiter pleinement le LLM tout en étant hors ligne : documentation embarquée via Kiwix, développement agentique assisté par le modèle, automatisation de la correction de bugs via l'accès à GitLab, …
+<ol class="mission-steps mission-steps--icons">
+  <li data-icon="🎓">
+    <p class="mission-steps__title">Formation</p>
+    <p>Master en ingénierie nucléaire, puis diplôme d'ingénieur en data science avec une spécialisation en Machine Learning.</p>
+  </li>
+  <li data-icon="🏭">
+    <p class="mission-steps__title">Arrivée au CEA</p>
+    <p>J'ai rejoint le CEA, au sein d'une équipe de développement chargée de la modernisation de procédés industriels. J'y ai passé mes trois premières années.</p>
+    <div class="info custom-block">
+      <p class="custom-block-title">Un environnement sans Internet</p>
+      <p>La particularité de cet environnement : les machines de développement n'avaient aucun accès à Internet.</p>
+    </div>
+  </li>
+  <li data-icon="📊">
+    <p class="mission-steps__title">Conception d'un jeu de données</p>
+    <p>Ma première mission a été de constituer un jeu de données destiné à l'entraînement d'un modèle d'IA de reconnaissance d'actions. Concrètement : définir une méthode de récupération des données à partir de situations réelles, tester et comparer plusieurs méthodes selon la qualité des données produites, puis traiter et standardiser ces données pour qu'elles soient exploitables par le modèle.</p>
+    <p>Cette mission m'a permis de prendre en main les outils fondamentaux du métier d'ingénieur data :</p>
+    <p class="mission-steps__badges">
+      <Badge type="info" text="Python" />
+      <Badge type="info" text="Docker" />
+      <Badge type="info" text="Git" />
+      <Badge type="info" text="SQL" />
+    </p>
+  </li>
+  <li data-icon="🗄️">
+    <p class="mission-steps__title">Conception et déploiement d'un réseau de développement interne</p>
+    <p>Après cette mission, l'équipe projet s'est agrandie. Mais nos postes, toujours isolés d'Internet, ne permettaient pas de travailler ensemble : ni dépôt de code partagé, ni documents centralisés, ni outil de suivi de projet. Il fallait donc construire notre propre réseau de développement interne.</p>
+    <p>La gestion des données était au cœur du projet : c'est donc à moi qu'ont été confiées la conception et le déploiement de ce réseau. Pour des raisons de confidentialité, il devait, lui aussi, rester isolé d'Internet. Cette isolation a été exigeante, mais formatrice : elle m'a permis d'acquérir de solides compétences en administration systèmes et réseaux, le socle de toute infrastructure qui porte la donnée.</p>
+    <div class="service-cards">
+      <div class="service-card">
+        <p class="service-card__title">🔌 Architecture réseau</p>
+        <p>Espace de stockage partagé (NAS), serveur de calcul dédié à l'entraînement de modèles, switches.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-card__title">💻 Postes de travail</p>
+        <p>Installation et configuration, sous Windows et Linux.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-card__title">📦 Dépôts locaux</p>
+        <p>Distributions Linux et paquets Python installés et mis à jour sans Internet.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-card__title">🧰 Services centraux</p>
+        <p>Déploiement et administration au quotidien de GitLab et Nextcloud.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-card__title">🤖 LLM local</p>
+        <p>Modèle de langage déployé sur le serveur de calcul via vLLM : un assistant IA accessible à l'équipe, sans qu'aucune donnée ne quitte le réseau interne.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-card__title">📚 Outils hors ligne</p>
+        <p>Documentation embarquée via Kiwix, développement agentique assisté par le modèle, correction de bugs automatisée via l'accès à GitLab.</p>
+      </div>
+    </div>
+  </li>
+  <li data-icon="💼">
+    <p class="mission-steps__title">Freelance</p>
+    <p>Ingénieur data en freelance : données et IA locale. <a href="/prestations">Voir les prestations →</a></p>
+  </li>
+</ol>
