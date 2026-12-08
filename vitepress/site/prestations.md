@@ -23,7 +23,7 @@ Les prestations portent sur deux domaines :
 Cette prestation concerne les données que votre activité produit au quotidien : fichiers Excel, bases de données, données issues de vos logiciels métier. L'objectif : des données fiables, à jour et faciles à exploiter, avec moins de travail manuel et moins de risque de perte.
 
 ::: tip Démonstration
-Reprise d'un fichier contenant 10 000 ventes d'un café : audit, nettoyage, import dans une base de données, et mise en place d'une application web à des fins de visualisation et d'exploitation des données.
+Les ventes d'un café : reprise d'un fichier de 10 000 ventes (audit, nettoyage, import dans une base de données), application web pour les consulter et les saisir, import quotidien des ventes de la caisse, rapport mensuel généré automatiquement et sauvegardes vérifiées chaque nuit.
 
 [Voir la démonstration →](/demonstrations/donnees)
 :::
