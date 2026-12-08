@@ -2,30 +2,20 @@ import { defineConfig } from 'vitepress'
 
 const sidebarServices = [
   {
+    text: 'Prestations',
     items: [
-      { 
-        text: 'Prestations',
-        link: '/prestations',
-        // Each service links to its section, with its demonstration nested below
-        items: [
-          {
-            text: '📊 Données',
-            link: '/prestations#📊-donnees',
-            items: [{ text: 'Démonstration', link: '/demonstrations/donnees' }]
-          },
-          {
-            text: '🤖 IA locale',
-            link: '/prestations#🤖-ia-locale',
-            items: [{ text: 'Démonstration', link: '/demonstrations/ia-locale' }]
-          },
-          {
-            text: '🗓️ Déroulement d\'une mission',
-            link: '/prestations#🗓️-deroulement-d-une-mission'
-          }
-        ]
-      }
-    ],
+      { text: '📊 Données', link: '/prestations#📊-donnees' },
+      { text: '🤖 IA locale', link: '/prestations#🤖-ia-locale' },
+      { text: '🗓️ Déroulement', link: '/prestations#🗓️-deroulement-d-une-mission' }
+    ]
   },
+  {
+    text: 'Démonstrations',
+    items: [
+      { text: '📊 Données', link: '/demonstrations/donnees' },
+      { text: '🤖 IA locale', link: '/demonstrations/ia-locale' }
+    ]
+  }
 ];
 
 // https://vitepress.dev/reference/site-config
