@@ -2,6 +2,16 @@
 aside: false
 ---
 
+<div class="about-intro">
+  <!-- Emplacement de la photo : remplacer ce bloc par <img class="about-intro__photo" src="/photo.jpg" alt="Valentin Biard"> -->
+  <div class="about-intro__photo about-intro__photo--placeholder" aria-hidden="true">VB</div>
+  <div class="about-intro__text">
+    <p>Je suis ingénieur data, freelance basé à Dijon.</p>
+    <p>J'ai passé mes trois premières années au CEA, sur des machines sans accès à Internet : j'y ai constitué un jeu de données pour entraîner un modèle d'IA, puis conçu et administré le réseau de développement de mon équipe, jusqu'à y installer un modèle de langage local.</p>
+    <p>Ce sont ces deux savoir-faire, les données et l'IA en local, que je propose aujourd'hui aux entreprises.</p>
+  </div>
+</div>
+
 # Mon parcours
 
 <ol class="mission-steps mission-steps--icons">
