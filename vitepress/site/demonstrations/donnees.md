@@ -162,7 +162,7 @@ La base est sauvegardée automatiquement chaque nuit, et chaque sauvegarde est v
 <ol class="mission-steps">
   <li>
     <p class="mission-steps__title">Sauvegarde</p>
-    <p>Copie complète de la base, chaque nuit.</p>
+    <p>Copie de la base, chaque nuit. Les historiques des imports et des sauvegardes sont conservés à part : une restauration ne les efface pas.</p>
   </li>
   <li>
     <p class="mission-steps__title">Vérification</p>
