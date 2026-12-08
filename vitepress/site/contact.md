@@ -114,7 +114,7 @@ Des données à reprendre, centraliser, visualiser ou sauvegarder, un projet d'I
       style="filter: blur(5px); cursor: pointer; user-select: none"
       @click="reveal"
       @keydown.enter="reveal"
-    >•••••••@•••••••••••••.••</strong>, ou passer par <a href="https://fr.linkedin.com/in/valentin-biard" target="_blank" rel="noreferrer">LinkedIn</a>.
+    >•••••••@•••••••••••••.••</strong>, ou <span style="white-space: nowrap">passer par <a href="https://fr.linkedin.com/in/valentin-biard" target="_blank" rel="noreferrer">LinkedIn</a>.</span>
   </p>
 </div>
 
