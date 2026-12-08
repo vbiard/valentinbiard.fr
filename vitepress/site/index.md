@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "Valentin Biard"
-  tagline: "📍 Freelance basé à Dijon\nJ'aide les entreprises à reprendre, automatiser et sauvegarder leurs données, et à exploiter un modèle d'IA installé sur leurs propres serveurs."
+  tagline: "📍 Freelance basé à Dijon<span class=\"tagline-text\">J'aide les entreprises à reprendre, automatiser et sauvegarder leurs données, et à exploiter un modèle d'IA installé sur leurs propres serveurs.</span>"
   image:
     src: "/favicon.svg"
     alt: "Logo de Valentin Biard"
