@@ -107,7 +107,7 @@ Chaque nuit, la caisse du café dépose les ventes de la journée dans un fichie
   </li>
   <li>
     <p class="mission-steps__title">Suivi</p>
-    <p>Chaque fichier importé et chaque ligne écartée, avec son motif, sont visibles dans la <a href="https://appsmith.valentinbiard.fr/app/ventes-du-cafe/imports-6b16fa28309e562a806f5981">page Imports</a> de l'application.</p>
+    <p>Chaque fichier importé et chaque ligne écartée, avec son motif, sont visibles dans la <a href="https://appsmith.valentinbiard.fr/app/ventes-du-cafe/imports-6b16fa28309e562a806f5981" target="_blank" rel="noreferrer">page Imports</a> de l'application.</p>
   </li>
 </ol>
 
@@ -174,7 +174,7 @@ La base est sauvegardée automatiquement chaque nuit, et chaque sauvegarde est v
   </li>
   <li>
     <p class="mission-steps__title">Suivi</p>
-    <p>Chaque sauvegarde et le résultat de sa vérification sont visibles dans la <a href="https://appsmith.valentinbiard.fr/app/ventes-du-cafe/sauvegardes-6b16ee9c309e562a806f590d">page Sauvegardes</a> de l'application.</p>
+    <p>Chaque sauvegarde et le résultat de sa vérification sont visibles dans la <a href="https://appsmith.valentinbiard.fr/app/ventes-du-cafe/sauvegardes-6b16ee9c309e562a806f590d" target="_blank" rel="noreferrer">page Sauvegardes</a> de l'application.</p>
   </li>
 </ol>
 
