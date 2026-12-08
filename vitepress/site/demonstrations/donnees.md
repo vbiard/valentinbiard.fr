@@ -1,5 +1,5 @@
 ---
-aside: false
+outline: [2, 3]
 next: false
 prev: false
 ---
@@ -148,7 +148,7 @@ Le 1er de chaque mois, le rapport des ventes du mois écoulé est généré auto
 </div>
 
 <a class="demo-figure" href="/demonstrations/rapport-mensuel-novembre-2023.pdf" target="_blank" rel="noopener">
-  <img src="/demonstrations/rapport-mensuel-novembre-2023.png" alt="Rapport mensuel des ventes de novembre 2023 : indicateurs, points clés, chiffre d'affaires par jour et par article" width="910" height="1287" loading="lazy">
+  <img src="/demonstrations/rapport-mensuel-novembre-2023.png" alt="Rapport mensuel des ventes de novembre 2023 : indicateurs, points clés, chiffre d'affaires par jour et par article" width="1406" height="1988" loading="lazy">
 </a>
 
 <div class="demo-actions demo-actions--center">
