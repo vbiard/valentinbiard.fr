@@ -10,7 +10,7 @@ Cette démonstration porte sur les ventes d'un café : un fichier de 10 000 vent
 
 <div class="demo-actions">
   <VPButton theme="brand" text="Accéder à l'application" href="https://appsmith.valentinbiard.fr/app/ventes-du-cafe/tableau-de-bord-6b12f17b309e562a806f58a7" />
-  <VPButton theme="alt" text="Voir le code sur GitHub" href="https://github.com/vbiard/demo-reprise-donnees" />
+  <VPButton theme="alt" text="Voir le code sur GitHub" href="https://github.com/vbiard/demo-donnees" />
 </div>
 
 ::: warning Le problème
@@ -179,7 +179,7 @@ La base est sauvegardée automatiquement chaque nuit, et chaque sauvegarde est v
 </ol>
 
 ::: tip Restauration
-Une seule commande restaure une sauvegarde. Elle sauvegarde d'abord l'état actuel de la base, pour pouvoir revenir en arrière. La [procédure de sauvegarde et de restauration](https://github.com/vbiard/demo-reprise-donnees/blob/main/docs/sauvegardes.md) est écrite dans le dépôt.
+Une seule commande restaure une sauvegarde. Elle sauvegarde d'abord l'état actuel de la base, pour pouvoir revenir en arrière. La [procédure de sauvegarde et de restauration](https://github.com/vbiard/demo-donnees/blob/main/docs/sauvegardes.md) est écrite dans le dépôt.
 :::
 
 <div class="demo-actions">

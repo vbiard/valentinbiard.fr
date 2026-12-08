@@ -55,7 +55,7 @@ cap.valentinbiard.fr {
 appsmith.valentinbiard.fr {
     import common
 
-    # Demo application (repository demo-reprise-donnees), not to be indexed.
+    # Demo application (repository demo-donnees), not to be indexed.
     header X-Robots-Tag "noindex, nofollow"
 
     reverse_proxy appsmith:80
