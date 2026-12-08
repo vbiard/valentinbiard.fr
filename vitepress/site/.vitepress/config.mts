@@ -42,8 +42,27 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
     ['meta', { name: 'theme-color', content: '#c2410c' }],
+    // Link previews (LinkedIn, messaging apps); title, description and URL are set per page below
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Valentin Biard' }],
+    ['meta', { property: 'og:locale', content: 'fr_FR' }],
+    ['meta', { property: 'og:image', content: 'https://valentinbiard.fr/og-image.png' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Valentin Biard, ingénieur data, freelance basé à Dijon' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'robots', content: 'noindex, nofollow' }]                                         // A RETIRER AVANT INDEXATION
   ],
+  transformHead({ pageData, siteData }) {
+    const title = pageData.frontmatter.layout === 'home' ? siteData.title : `${pageData.title} | ${siteData.title}`
+    const description = pageData.description || siteData.description
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    return [
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:url', content: `https://valentinbiard.fr/${path}` }]
+    ]
+  },
   themeConfig: {
     siteTitle: 'Valentin Biard',
     // https://vitepress.dev/reference/default-theme-config
