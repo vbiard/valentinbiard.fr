@@ -4,9 +4,9 @@ next: false
 prev: false
 ---
 
-# 📊 Reprendre et exploiter vos données
+# 📊 Reprendre, automatiser et sauvegarder vos données
 
-Cette démonstration porte sur un fichier de 10 000 ventes d'un café, issu d'un jeu de données public. Elle se déroule en deux parties : la reprise des données dans une base PostgreSQL, puis leur exploitation dans une application web.
+Cette démonstration porte sur les ventes d'un café : un fichier de 10 000 ventes issu d'un jeu de données public, puis les ventes que sa caisse exporte chaque jour. Elle se déroule en quatre parties : la reprise des données dans une base PostgreSQL, leur exploitation dans une application web, l'automatisation des imports et des rapports, et la sauvegarde de la base.
 
 <div class="demo-actions">
   <VPButton theme="brand" text="Accéder à l'application" href="https://appsmith.valentinbiard.fr/app/ventes-du-cafe/tableau-de-bord-6b12f17b309e562a806f58a7" />
@@ -61,7 +61,7 @@ Le nombre de lignes, le chiffre d'affaires et les quantités sont identiques ava
 
 ## 📈 2. Exploitation des données
 
-Les données reprises sont exploitées dans une application web construite avec Appsmith et connectée directement à la base PostgreSQL. Elle comporte trois écrans :
+Les données reprises sont exploitées dans une application web construite avec Appsmith et connectée directement à la base PostgreSQL. Elle comporte trois écrans pour consulter et saisir les ventes :
 
 <div class="service-cards">
   <div class="service-card">
@@ -86,8 +86,104 @@ Les règles de contrôle sont appliquées par la base. Une saisie dont le prix n
 Appsmith est open source, sans licence par utilisateur. Les écrans et les requêtes se modifient dans son éditeur visuel, sans développement. L'application est versionnée dans le dépôt et s'installe sur un serveur avec Docker.
 :::
 
+## ⚙️ 3. Automatisation
+
+Chaque nuit, la caisse du café dépose les ventes de la journée dans un fichier, avec les mêmes défauts que le fichier d'origine. Ce fichier est importé automatiquement, et le rapport des ventes est produit chaque mois, sans intervention.
+
+### Import quotidien
+
+<ol class="mission-steps">
+  <li>
+    <p class="mission-steps__title">Doublons</p>
+    <p>Les ventes répétées dans le fichier, ou déjà présentes dans la base, sont écartées.</p>
+  </li>
+  <li>
+    <p class="mission-steps__title">Nettoyage</p>
+    <p>Les règles de la reprise complètent les valeurs manquantes quand c'est possible. Les lignes qui restent incomplètes sont écartées avec leur motif.</p>
+  </li>
+  <li>
+    <p class="mission-steps__title">Chargement</p>
+    <p>Les lignes valides sont ajoutées aux ventes en une seule fois : si la base en refuse une, aucune n'est chargée et l'import est signalé en échec.</p>
+  </li>
+  <li>
+    <p class="mission-steps__title">Suivi</p>
+    <p>Chaque fichier importé et chaque ligne écartée, avec son motif, sont visibles dans la <a href="https://appsmith.valentinbiard.fr/app/ventes-du-cafe/imports-6b16fa28309e562a806f5981">page Imports</a> de l'application.</p>
+  </li>
+</ol>
+
+Par exemple, le fichier du 6 décembre :
+
+<div class="stat-cards">
+  <div class="stat-card">
+    <p class="stat-card__value">36</p>
+    <p>lignes dans le fichier</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__value">33</p>
+    <p>ventes chargées, dont 6 après correction</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__value">3</p>
+    <p>lignes écartées : 2 incomplètes et 1 doublon</p>
+  </div>
+</div>
+
+### Rapport mensuel
+
+Le 1er de chaque mois, le rapport des ventes du mois écoulé est généré automatiquement, en deux fichiers :
+
+<div class="service-cards">
+  <div class="service-card">
+    <p class="service-card__title">📄 PDF d'une page</p>
+    <p>Indicateurs du mois comparés au mois précédent, points clés rédigés à partir des chiffres, chiffre d'affaires par jour et par article.</p>
+  </div>
+  <div class="service-card">
+    <p class="service-card__title">📗 Classeur Excel</p>
+    <p>Les mêmes chiffres en tableaux, et la liste des ventes du mois, prête à être filtrée ou réutilisée.</p>
+  </div>
+  <div class="service-card">
+    <p class="service-card__title">✅ Chiffres vérifiés</p>
+    <p>Calculés comme ceux du tableau de bord de l'application : additionnés sur l'année, ils redonnent ses totaux.</p>
+  </div>
+</div>
+
+<a class="demo-figure" href="/demonstrations/rapport-mensuel-novembre-2023.pdf" target="_blank" rel="noopener">
+  <img src="/demonstrations/rapport-mensuel-novembre-2023.png" alt="Rapport mensuel des ventes de novembre 2023 : indicateurs, points clés, chiffre d'affaires par jour et par article" width="910" height="1287" loading="lazy">
+</a>
+
+<div class="demo-actions demo-actions--center">
+  <VPButton theme="alt" text="Ouvrir le rapport de novembre 2023 (PDF)" href="/demonstrations/rapport-mensuel-novembre-2023.pdf" target="_blank" rel="noopener" />
+</div>
+
+## 🛡️ 4. Sauvegardes
+
+La base est sauvegardée automatiquement chaque nuit, et chaque sauvegarde est vérifiée avant d'être conservée.
+
+<ol class="mission-steps">
+  <li>
+    <p class="mission-steps__title">Sauvegarde</p>
+    <p>Copie complète de la base, chaque nuit.</p>
+  </li>
+  <li>
+    <p class="mission-steps__title">Vérification</p>
+    <p>La sauvegarde est restaurée dans une base temporaire, qui doit contenir les mêmes données : nombre de lignes de chaque table, chiffre d'affaires et quantités vendues.</p>
+  </li>
+  <li>
+    <p class="mission-steps__title">Conservation</p>
+    <p>Toutes les sauvegardes des 7 derniers jours, puis une par semaine pendant 4 semaines.</p>
+  </li>
+  <li>
+    <p class="mission-steps__title">Suivi</p>
+    <p>Chaque sauvegarde et le résultat de sa vérification sont visibles dans la <a href="https://appsmith.valentinbiard.fr/app/ventes-du-cafe/sauvegardes-6b16ee9c309e562a806f590d">page Sauvegardes</a> de l'application.</p>
+  </li>
+</ol>
+
+::: tip Restauration
+Une seule commande restaure une sauvegarde. Elle sauvegarde d'abord l'état actuel de la base, pour pouvoir revenir en arrière. La [procédure de sauvegarde et de restauration](https://github.com/vbiard/demo-reprise-donnees/blob/main/docs/sauvegardes.md) est écrite dans le dépôt.
+:::
+
 <div class="demo-actions">
   <VPButton theme="brand" text="Accéder à l'application de démonstration" href="https://appsmith.valentinbiard.fr/app/ventes-du-cafe/tableau-de-bord-6b12f17b309e562a806f58a7" />
 </div>
 
-<p class="demo-note">Les données de l'application sont réinitialisées chaque nuit.</p>
+<p class="demo-note">Chaque nuit, les données de l'application sont réinitialisées, puis les ventes du jour de la caisse sont importées.</p>

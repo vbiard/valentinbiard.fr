@@ -226,6 +226,34 @@
   margin: 24px 0;
 }
 
+.demo-actions--center {
+  justify-content: center;
+}
+
+/* Aperçu d'un document (rapport), qui ouvre le document */
+.vp-doc a.demo-figure {
+  display: block;
+  max-width: 440px;
+  margin: 32px auto 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.vp-doc a.demo-figure:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+
+.vp-doc a.demo-figure img {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: auto;
+}
+
 .vp-doc p.demo-note {
   margin-top: -12px;
   font-size: 14px;
