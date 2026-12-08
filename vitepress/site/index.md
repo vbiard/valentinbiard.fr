@@ -6,7 +6,7 @@ hero:
   tagline: "📍 Freelance basé à Dijon\nJ'aide les entreprises à reprendre, automatiser et sauvegarder leurs données, et à exploiter un modèle d'IA installé sur leurs propres serveurs."
   image:
     src: "/favicon.svg"
-    alt: "Portrait de Valentin Biard"
+    alt: "Logo de Valentin Biard"
   text: "Ingénieur data"
   actions:
     - theme: brand
