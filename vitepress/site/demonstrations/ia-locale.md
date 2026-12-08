@@ -6,7 +6,7 @@ prev: false
 
 # 🤖 Un assistant IA installé sur vos serveurs
 
-Cette démonstration s'appuie sur la [démonstration Données](/demonstrations/donnees). Elle présente un assistant IA installé en local : un modèle de langage open source, que l'on interroge en français depuis un navigateur. Elle se déroule en quatre parties : le modèle de langage, l'assistant, les questions sur les ventes du café et la recherche dans ses documents. Les deux dernières sont en préparation.
+Cette démonstration s'appuie sur la [démonstration Données](/demonstrations/donnees). Elle présente un assistant IA installé en local : un modèle de langage open source, que l'on interroge en français depuis un navigateur. Elle se déroule en quatre parties : le modèle de langage, l'assistant, les questions sur les ventes et la recherche dans des documents. La dernière est en préparation.
 
 <div class="demo-actions">
   <VPButton theme="alt" text="Voir le code sur GitHub" href="https://github.com/vbiard/demo-ia-locale" />
@@ -43,10 +43,37 @@ L'assistant s'utilise depuis un navigateur, comme les assistants en ligne les pl
 L'assistant est construit avec Open WebUI, une interface open source largement utilisée. Il est configuré pour fonctionner sans aucun service extérieur : ni vérification des mises à jour, ni statistiques d'utilisation.
 :::
 
-## 📊 3. Questions sur les ventes <Badge type="info" text="En préparation" />
+## 📊 3. Questions sur les ventes
 
-L'assistant répondra en français à des questions sur les ventes du café, par exemple « Quel article s'est le mieux vendu en novembre ? ». Pour cela, le modèle interrogera la base de données de la démonstration Données, avec un accès en lecture seule, et la requête SQL utilisée sera affichée avec chaque réponse.
+L'assistant répond en français aux questions sur les ventes de la démonstration Données, par exemple « Quel article rapporte le plus ? » ou « Combien de cafés ont été vendus à emporter ? ».
 
-## 📄 4. Recherche dans les documents <Badge type="info" text="En préparation" />
+<ol class="mission-steps">
+  <li>
+    <p class="mission-steps__title">Requête</p>
+    <p>À partir de la question, le modèle écrit une requête SQL.</p>
+  </li>
+  <li>
+    <p class="mission-steps__title">Exécution</p>
+    <p>La requête est exécutée sur la base de données. Si la base la refuse, le modèle lit le message d'erreur, corrige sa requête et réessaie.</p>
+  </li>
+  <li>
+    <p class="mission-steps__title">Réponse</p>
+    <p>Le modèle rédige sa réponse à partir du résultat renvoyé par la base.</p>
+  </li>
+  <li>
+    <p class="mission-steps__title">Vérification</p>
+    <p>Sous chaque réponse, la requête et le résultat de la base sont affichés : chaque chiffre peut être vérifié.</p>
+  </li>
+</ol>
 
-L'assistant répondra à partir des documents du café, en indiquant les passages utilisés avec chaque réponse.
+<a class="demo-figure" href="/demonstrations/ia-locale-questions-ventes.png" target="_blank" rel="noopener">
+  <img src="/demonstrations/ia-locale-questions-ventes.png" alt="Question sur les ventes posée à l'assistant, avec la requête SQL, le résultat renvoyé par la base et la réponse" width="940" height="570" loading="lazy">
+</a>
+
+::: info Accès en lecture seule
+Le modèle peut seulement lire les ventes : il ne peut ni modifier ni supprimer de données. Cette limite est appliquée par la base de données elle-même.
+:::
+
+## 📄 4. Recherche dans des documents <Badge type="info" text="En préparation" />
+
+L'assistant répondra aussi à des questions sur des documents de l'entreprise, rédigés pour la démonstration, en citant les passages utilisés dans chaque réponse.

@@ -65,7 +65,7 @@ Les ventes d'un café : reprise d'un fichier de 10 000 ventes (audit, nettoyage,
 Cette prestation consiste à installer un modèle de langage (LLM) open source sur vos serveurs, puis à l'utiliser sur vos documents et vos données internes, qui restent ainsi en local.
 
 ::: tip Démonstration
-Un assistant IA installé en local, qui s'appuie sur la [démonstration Données](/demonstrations/donnees) : modèle de langage open source, accessible depuis un navigateur. En préparation : questions en français sur les ventes, avec la requête SQL affichée, et recherche dans des documents, avec les passages cités.
+Un assistant IA installé en local, qui s'appuie sur la [démonstration Données](/demonstrations/donnees) : modèle de langage open source, accessible depuis un navigateur, qui répond en français aux questions sur les ventes, avec la requête SQL affichée. En préparation : recherche dans des documents, avec les passages cités.
 
 [Voir la démonstration →](/demonstrations/ia-locale)
 :::
