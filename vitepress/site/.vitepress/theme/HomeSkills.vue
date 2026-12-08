@@ -8,7 +8,7 @@ const skills = [
     ],
   },
   {
-    title: 'IA locale',
+    title: 'IA',
     rows: [
       ['RAG', 'Agents', 'Extraction de données'],
       ['LLM open source', 'vLLM', 'Machine Learning'],

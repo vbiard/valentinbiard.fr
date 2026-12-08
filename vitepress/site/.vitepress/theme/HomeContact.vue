@@ -25,6 +25,9 @@ import { VPButton } from 'vitepress/theme'
             href="/prestations"
           />
         </div>
+        <p class="home-contact__area">
+          📍 Basé à Dijon : présentiel possible en Côte-d'Or, et partout en France selon la mission.
+        </p>
       </div>
     </div>
   </section>
@@ -64,6 +67,11 @@ import { VPButton } from 'vitepress/theme'
   color: var(--vp-c-text-2);
   font-size: 16px;
   line-height: 1.7;
+}
+.home-contact__card p.home-contact__area {
+  margin: 24px auto 0;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
 }
 .home-contact__actions {
   display: flex;

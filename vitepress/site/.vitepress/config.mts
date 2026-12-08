@@ -31,8 +31,8 @@ const sidebarServices = [
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   lang: 'fr-FR',
-  title: "Valentin Biard - Ingénieur data",
-  description: "Freelance ingénieur data : reprise, centralisation, automatisation et sauvegarde de données, IA locale avec des modèles de langage installés sur vos serveurs",
+  title: "Valentin Biard - Ingénieur data à Dijon",
+  description: "Freelance ingénieur data à Dijon : reprise, centralisation, automatisation et sauvegarde de données, IA locale avec des modèles de langage installés sur vos serveurs",
   cleanUrls: true,
   sitemap: {
     hostname: 'https://valentinbiard.fr',

@@ -131,6 +131,6 @@ Afin que la prise de contact soit fluide, précisez dans votre message :
   </div>
   <div class="service-card">
     <p class="service-card__title">⏱️ Vos contraintes</p>
-    <p>Délais, outils existants.</p>
+    <p>Délais, outils existants, présentiel souhaité.</p>
   </div>
 </div>

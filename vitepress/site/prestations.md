@@ -104,6 +104,10 @@ Les modèles open source installés en local sont moins performants que les plus
 
 ## 🗓️ Déroulement d'une mission
 
+::: tip 📍 Zone d'intervention
+Présentiel possible en Côte-d'Or, et partout en France selon la mission.
+:::
+
 <ol class="mission-steps">
   <li>
     <p class="mission-steps__title">Prise de contact</p>
@@ -130,3 +134,7 @@ Les modèles open source installés en local sont moins performants que les plus
     <p>Vérification des livrables et remise de la documentation nécessaire pour les utiliser et les maintenir en autonomie.</p>
   </li>
 </ol>
+
+::: tip 🔧 Suivi et maintenance
+Après la mission, je peux assurer le suivi des outils mis en place : surveillance des tâches automatiques (imports, rapports, sauvegardes), corrections, mises à jour et évolutions. Ce suivi se fait à la demande ou dans le cadre d'un contrat de maintenance.
+:::
